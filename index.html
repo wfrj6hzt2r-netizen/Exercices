@@ -466,14 +466,32 @@ const PoseLunge = poseWrap(React.createElement(React.Fragment, null,
     React.createElement("line", { x1: "21", y1: "30", x2: "17", y2: "40" }),
     React.createElement("line", { x1: "17", y1: "40", x2: "9", y2: "42" }),
     React.createElement("line", { x1: "9", y1: "42", x2: "7", y2: "44" })));
+// Relecture du praticien, novembre 2026 : version B pour l'équilibre au sol, version C pour le plateau. Le dessin
+// d'avant, sans sol, bras en désordre et pied replié derrière, ne se lisait pas comme un appui tenu. De face, bras
+// écartés, le pied levé posé contre le mollet de la jambe d'appui.
 const PoseBalance = poseWrap(React.createElement(React.Fragment, null,
+    React.createElement("line", { x1: "5", y1: "44", x2: "43", y2: "44" }),
     React.createElement("circle", { cx: "24", cy: "8", r: "4" }),
-    React.createElement("line", { x1: "24", y1: "12", x2: "24", y2: "26" }),
-    React.createElement("line", { x1: "24", y1: "16", x2: "15", y2: "20" }),
-    React.createElement("line", { x1: "24", y1: "16", x2: "33", y2: "13" }),
-    React.createElement("line", { x1: "24", y1: "26", x2: "21", y2: "42" }),
-    React.createElement("line", { x1: "24", y1: "26", x2: "30", y2: "24" }),
-    React.createElement("line", { x1: "30", y1: "24", x2: "24", y2: "21" })));
+    React.createElement("line", { x1: "24", y1: "12", x2: "24", y2: "27" }),
+    React.createElement("line", { x1: "24", y1: "16", x2: "13", y2: "20" }),
+    React.createElement("line", { x1: "24", y1: "16", x2: "35", y2: "20" }),
+    React.createElement("line", { x1: "24", y1: "27", x2: "23", y2: "43" }),
+    React.createElement("line", { x1: "24", y1: "27", x2: "31", y2: "33" }),
+    React.createElement("line", { x1: "31", y1: "33", x2: "25", y2: "36" }),
+    React.createElement("line", { x1: "20", y1: "43", x2: "26", y2: "43" })));
+// Le même appui sur un plateau instable, de profil, genou levé à hauteur de hanche : pour les exercices qui
+// demandent un plateau, un coussin ou une surface instable.
+const PoseBalanceUnstable = poseWrap(React.createElement(React.Fragment, null,
+    React.createElement("path", { d: "M15 44 Q24 37 33 44" }),
+    React.createElement("line", { x1: "5", y1: "44", x2: "43", y2: "44" }),
+    React.createElement("circle", { cx: "24", cy: "6", r: "4" }),
+    React.createElement("line", { x1: "24", y1: "10", x2: "24", y2: "25" }),
+    React.createElement("line", { x1: "24", y1: "14", x2: "20", y2: "23" }),
+    React.createElement("line", { x1: "24", y1: "14", x2: "29", y2: "22" }),
+    React.createElement("line", { x1: "24", y1: "25", x2: "24", y2: "40" }),
+    React.createElement("line", { x1: "24", y1: "25", x2: "32", y2: "25" }),
+    React.createElement("line", { x1: "32", y1: "25", x2: "32", y2: "33" }),
+    React.createElement("line", { x1: "21", y1: "40", x2: "28", y2: "40" })));
 // Relecture sur planche, novembre 2026. Pont fessier : « les proportions ne sont pas bonnes », puis « symboliser les bras sur
 // le sol ». Le tronc montait trop raide vers un bassin en pointe, sur une cuisse deux fois plus courte que la jambe. Épaule,
 // bassin et genou sont maintenant alignés, cuisse et jambe de même longueur, et le bras repose au sol le long du corps.
@@ -2331,6 +2349,8 @@ const POSES = [
     // savait pas lire. Le praticien a validé chaque affectation sur planche. Nommées
     // exactement, en tête de liste, pour qu'aucune règle plus large ne les supplante.
     // Relecture sur planche, novembre 2026 : réaffectations demandées par le praticien.
+    { key: "balance-unstable", icon: PoseBalanceUnstable, test: (n) => n.startsWith("plateau proprioceptif")
+            || n === "renforcement en charge sur surface instable" || n === "équilibre unipodal sur surface instable" },
     { key: "hop-single", icon: PoseHopSingle, test: (n) => n === "sauts avec réception unipodale" },
     { key: "step-down", icon: PoseStepDown, test: (n) => n === "descente de marche contrôlée" || n === "step-down contrôlé" },
     { key: "step-both", icon: PoseStepBoth, test: (n) => n === "montée et descente d'escalier"
@@ -2809,7 +2829,7 @@ const POSTURE_DESSIN = { "assis-chaise": "assis", "debout-simple": "debout",
     "standing-abduction-band": "debout", "standing-abduction-band-knee": "debout", "standing-adduction-band": "debout", "supine-core-iso": "dos", "pelvic-tilt": "dos", "obliques": "dos", "lateral-raise-weight": "debout", "seated-leg-arrow": "assis", "lateral-lunge": "debout", "band-d2": "debout",
     "calf-bent-step": "debout", "side-lying-adductor": "cote", "clamshell": "cote", "prone-lift-arms": "ventre", "band-pull-apart": "debout", "band-row-high": "debout", "flank-stretch": "debout", "fascia-stretch": "assis",
     "seated-twist-mains": "assis", "side-bend": "debout", "prone-light": "ventre", "high-knees": "debout", "butt-kicks": "debout", "side-shuffle": "debout", "hop-single": "debout", "drop-jump": "debout",
-    "forward-fold": "debout", "etirement-debout": "debout", step: "debout", "step-down": "debout", "step-both": "debout", "step-lateral": "debout", calf: "debout", "standing-abduction": "debout",
+    "forward-fold": "debout", "etirement-debout": "debout", step: "debout", "balance-unstable": "debout", "step-down": "debout", "step-both": "debout", "step-lateral": "debout", calf: "debout", "standing-abduction": "debout",
     "hip-rotation": "debout", squat: "debout", lunge: "debout", "hip-hinge": "debout",
     // Le dessin du tronc montre une silhouette debout, sans l'avoir jamais déclaré : le
     // contrôle de cohérence ne pouvait donc rien lui reprocher, et trois bascules du
