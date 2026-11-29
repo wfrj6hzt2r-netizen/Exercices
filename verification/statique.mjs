@@ -1174,6 +1174,12 @@ controle("les affectations relues restent celles qui ont été validées", () =>
         "Isométrique des ischio-jambiers en position neutre": "hamstring-iso",
         "Position de flexion allongée (genoux vers poitrine)": "knees-to-chest",
         "Mobilité du bassin en douceur": "pelvic-tilt",
+        // Novembre 2026 : l'équilibre au sol de face, le plateau de profil.
+        "Équilibre unipodal": "balance",
+        "Plateau proprioceptif": "balance-unstable",
+        "Plateau proprioceptif ou coussin instable": "balance-unstable",
+        "Renforcement en charge sur surface instable": "balance-unstable",
+        "Équilibre unipodal sur surface instable": "balance-unstable",
         // « icône de saut sur une jambe » : la réception unipodale n'est pas un équilibre tenu.
         "Sauts avec réception unipodale": "hop-single",
         // Novembre 2026 : gainages selon la position décrite, étirements debout, tendons de la cheville.
